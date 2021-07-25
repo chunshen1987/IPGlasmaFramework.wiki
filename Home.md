@@ -6,6 +6,7 @@ To properly compile the code packages, you need to have the following libraries 
 
 * cmake
 * gcc
+* GSL
 * FFTW
 * hdf5
 * openMPI
