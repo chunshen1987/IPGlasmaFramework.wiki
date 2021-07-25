@@ -87,5 +87,5 @@ singularity run ipglasmaframework_latest.sif
 
 ## Run simulations on the Open Science Grid (OSG)
 
-On OSG, simulations are most efficiently performed through the Singularity container. Please follow the previous instructions to setup simulations. 
+On OSG, simulations are most efficiently performed through the Singularity container. Please follow the previous instructions to setup simulations. Useful scripts for job submission is available under `Cluster_supports/OSG`.
 
