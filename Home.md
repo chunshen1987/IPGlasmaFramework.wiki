@@ -24,14 +24,42 @@ Once the scripts finish, you are good to go!
 
 Once you successfully compile all the code packages, you can start simulations with the python script `generate_jobs.py` in the root directory of the code repository. You can type `./generate_jobs.py --help` to get help messages.
 
+```
+./generate_jobs.py --help
+usage: generate_jobs.py [-h] [-w] [-c] [-n] [-n_ev] [-n_th] [-par] [-b] [-id] [-seed] [--copy]
+
+⚛ Welcome to the IPGlasmaFramework
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -w , --working_folder_name 
+                        working folder path (default: playground)
+  -c , --cluster_name   name of the cluster (default: local)
+  -n , --n_jobs         number of jobs (default: 1)
+  -n_ev , --n_events    number of events per job (default: 1)
+  -n_th , --n_threads   number of threads used for each job (default: 1)
+  -par , --par_dict     user-defined parameter dictionary file (default: parameters_dict_user.py)
+  -b , --bayes_file     parameters from bayesian analysis (default: )
+  -id , --OSG_process_id 
+                        OSG job process id number (default: 0)
+  -seed , --random_seed 
+                        Random Seed (-1: according to system time) (default: -1)
+  --copy
+```
+
 ## Test Run
 
-To begin with a test run, you can try
+To begin with a test run, you can first generate a test run folder,
 
 ```
 ./generate_jobs.py -par parameters_dict_user_IPGlasma.py
 ```
-The python script will generate a `playground` folder, where simulations will take place. You can then go to `playground/event_0` and start a simulation by `bash submit_job.pbs`. The test run simulation will run one IPGlasma event for p+p collisions at $\sqrt{s} = 75$ GeV and the output Wilson line information will be fed to the `subnucleondiffraction` code to compute the coherent and incoherent cross-section for diffractive $J/\Psi$ production in e+p collisions at 75 GeV.
+The python script will generate a `playground` folder, where simulations will take place. To start the test run simulation, you can use the following commends,
+```
+cd playground/event_0
+bash submit_job.pbs
+```
+The test run simulation will run one IPGlasma event for p+p collisions at $\sqrt{s} = 75$ GeV and the output Wilson line information will be fed to the `subnucleondiffraction` code to compute the coherent and incoherent cross-section for diffractive $J/\Psi$ production in e+p collisions at 75 GeV.
 
 
 # Run simulations with Docker/Singularity
