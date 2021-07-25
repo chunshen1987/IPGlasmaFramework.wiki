@@ -61,12 +61,15 @@ bash submit_job.pbs
 ```
 The test run simulation will run one IPGlasma event for p+p collisions at $\sqrt{s} = 75$ GeV and the output Wilson line information will be fed to the `subnucleondiffraction` code to compute the coherent and incoherent cross-section for diffractive $J/\Psi$ production in e+p collisions at 75 GeV.
 
-
 ## Results and Post-simulation Analysis
 
 After the simulations finish, the results from `subnucleondiffraction` will be saved in individual hdf5 files for every simulation event. In the `utilities` folder, there are a few useful scripts to combine individual hdf5 files into one. To perform this post-simulation clean-up, you can run the bash script `collect_events.sh ResultsFolder StoreFolder`. 
 
 In order to obtain the final event-averaged results for the diffractive $J/\Psi$ production in e+p collisions, one can run the script `compute_dsigma_dt.py` on the collected hdf5 file. This python script will perform event-average for all the events in the hdf5 file.
+
+## Hooking Bayesian Analysis
+
+The job generation script supports modifying the model parameter through an external file with the option `--bayes_file`. This feature enables to automatic change of model parameters in the massive simulation setups. 
 
 # Run simulations with Docker/Singularity
 
