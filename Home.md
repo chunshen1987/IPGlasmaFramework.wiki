@@ -1,3 +1,5 @@
+# Welcome to the IPGlasmaFramework wiki!
+
 # Installation and Compilation
 
 To properly compile the code packages, you need to have the following libraries installed on your computer,
