@@ -62,7 +62,7 @@ bash submit_job.pbs
 The test run simulation will run one IPGlasma event for p+p collisions at $\sqrt{s} = 75$ GeV and the output Wilson line information will be fed to the `subnucleondiffraction` code to compute the coherent and incoherent cross-section for diffractive $J/\Psi$ production in e+p collisions at 75 GeV.
 
 
-## Results and Post Simulation Analysis
+## Results and Post-simulation Analysis
 
 After the simulations finish, the results from `subnucleondiffraction` will be saved in individual hdf5 files for every simulation event. In the `utilities` folder, there are a few useful scripts to combine individual hdf5 files into one. To perform this post-simulation clean-up, you can run the bash script `collect_events.sh ResultsFolder StoreFolder`. 
 
