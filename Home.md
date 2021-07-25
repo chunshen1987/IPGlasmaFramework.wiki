@@ -7,7 +7,7 @@ To properly compile the code packages, you need to have the following libraries 
 * cmake
 * gcc
 * GSL
-* FFTW
+* FFTW [https://www.fftw.org]
 * hdf5
 * openMPI
 * python3
