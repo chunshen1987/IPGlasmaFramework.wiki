@@ -66,3 +66,22 @@ The test run simulation will run one IPGlasma event for p+p collisions at $\sqrt
 
 To run simulations with Docker/Singularity container, one can start with the cheat sheet in `docker/README.md` file.
 
+## Run IPGlasmaFramework in a docker container
+
+You can launch a docker container for the IPGlasmaFramework by,
+```
+docker run -it --rm --name myIPGlasma chunshen1987/ipglasmaframework:latest
+```
+The option `--rm` will automatically delete the container after you exit the container. If you want to keep the container for future use, you can run the commend without this option.
+
+## Using IPGlasmaFramework via Singularity
+
+In a Linux environment or computing cluster, simulations in the container can be performed with the Singularity. Starting from scratch, we need to create a singularity image from the official IPGlasmaFramework Docker image,
+```
+singularity pull docker://chunshen1987/ipglasmaframework:latest
+```
+This command will create a Singularity image file `ipglasmaframewor_latest.sif`. Once we have this image file, we can launch enter the container environment by
+```
+singularity run ipglasmaframework_latest.sif
+```
+
