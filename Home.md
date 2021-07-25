@@ -85,3 +85,7 @@ This command will create a Singularity image file `ipglasmaframewor_latest.sif`.
 singularity run ipglasmaframework_latest.sif
 ```
 
+## Run simulations on the Open Science Grid (OSG)
+
+On OSG, simulations are most efficiently performed through the Singularity container. Please follow the previous instructions to setup simulations. 
+
