@@ -4,13 +4,13 @@
 
 To properly compile the code packages, you need to have the following libraries installed on your computer,
 
-* cmake
-* gcc
-* GSL
-* FFTW [https://www.fftw.org]
-* hdf5
-* openMPI
-* python3
+* [cmake](https://cmake.org)
+* [gcc](https://gcc.gnu.org)
+* [GSL](https://www.gnu.org/software/gsl/)
+* [FFTW](https://www.fftw.org)
+* [hdf5](https://www.hdfgroup.org/solutions/hdf5/)
+* [openMPI](https://www.open-mpi.org)
+* [python3](https://www.python.org/downloads/)
 
 After download the code package, you can go to `codes` folder and run the following bash scripts,
 
