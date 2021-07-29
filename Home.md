@@ -119,7 +119,7 @@ Then you can generate the job submission scripts using the script `generate_subm
     Usage: generate_submission_script.py Njobs Nevents_per_job SingularityImage ParameterFile jobId [bayesFile]
 ```
 
-Following the instructions, you can generate the job submission script with
+If you have a parameter file for Bayesian Analysis, you can pass it to the script as the last optional argument. Following the instructions, you can generate the job submission script with
 
 ```
     python3 ../IPGlasmaFramework/Cluster_supports/OSG/generate_submission_script.py 10 5 ../singularity_repos/ipglasmaframework_latest.sif parameters_dict_user_IPGlasma.py 0
