@@ -105,6 +105,8 @@ Once you log on to the OSG, you can do the following steps to setup the framewor
 
 - Download Singularity image, `singularity pull ipglasmaframework_latest.sif docker://chunshen1987/ipglasmaframework:latest`
 
+Please make sure you have a folder `log` under your home directory to store the job output and error log files.
+
 To generate a batch of simulations, you can create a run folder, `mkdir IPGDiffraction_test`. After you go into the folder `IPGDiffraction_test`, you need to copy the parameter file from the `IPGlasmaFramework`,
 
 ```
