@@ -97,5 +97,36 @@ singularity run ipglasmaframework_latest.sif
 
 ## Run simulations on the Open Science Grid (OSG)
 
-On OSG, simulations are most efficiently performed through the Singularity container. Please follow the previous instructions to setup simulations. Useful scripts for job submission is available under `Cluster_supports/OSG`.
+On OSG, simulations are most efficiently performed through the Singularity container. Please follow the previous instructions to setup simulations. Useful scripts for job submission are available under `Cluster_supports/OSG`.
 
+Once you log on to the OSG, you can do the following steps to setup the framework,
+
+- Download the IPGlamsaFramework, `git clone https://github.com/chunshen1987/IPGlasmaFramework`
+
+- Download Singularity image, `singularity pull ipglasmaframework_latest.sif docker://chunshen1987/ipglasmaframework:latest`
+
+To generate a batch of simulations, you can create a run folder, `mkdir IPGDiffraction_test`. Then you need to copy the parameter file from the `IPGlasmaFramework`,
+
+```
+    cp ../IPGlasmaFramework/parameters_dict_user_IPGlasma.py ./
+```
+
+Then you can generate the job submission scripts using the script `generate_submission_script.py` under `IPGlasmaFramework/Cluster_supports/OSG`,
+
+```
+    python3 ../IPGlasmaFramework/Cluster_supports/OSG/generate_submission_script.py
+
+    Usage: generate_submission_script.py Njobs Nevents_per_job SingularityImage ParameterFile jobId [bayesFile]
+```
+
+Following the instructions, you can generate the job submission script with
+
+```
+    python3 ../IPGlasmaFramework/Cluster_supports/OSG/generate_submission_script.py 10 5 ../singularity_repos/ipglasmaframework_latest.sif parameters_dict_user_IPGlasma.py 0
+```
+
+After running this script, two files will be generated `run_singularity.sh` and `singularity.submit`. You can then submit the job to OSG by
+
+```
+    condor_submit singularity.submit
+```
