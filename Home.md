@@ -103,17 +103,35 @@ Once you log on to the OSG, you can do the following steps to setup the framewor
 
 - Download the IPGlamsaFramework, `git clone https://github.com/chunshen1987/IPGlasmaFramework`
 
-- Download Singularity image, `singularity pull ipglasmaframework_latest.sif docker://chunshen1987/ipglasmaframework:latest`
+- Download Singularity image,
+```
+   mkdir -p /public/[UserName]/singularity_repos/
+   cd /public/[UserName]/singularity_repos/
+   singularity pull ipglasmaframework[_tag].sif docker://chunshen1987/ipglasmaframework:latest
+```
+Here you need to replace [UserName] with your username. It is a good practice to add a [_tag] to the singularity image file so that one can distinguish different versions of the image files over time.
 
-Please make sure you have a folder `log` under your home directory to store the job output and error log files. Without this directory set properly, all the jobs on OSG will fail to finish.
+Note: Please make sure you have a folder `log` under your home directory (`mkdir -p ~/log`) to store the job output and error log files. Without this folder set properly, all the jobs on OSG will *FAIL*.
 
-To generate a batch of simulations, you can create a run folder, `mkdir IPGDiffraction_test`. After you go into the folder `IPGDiffraction_test`, you need to copy the parameter file from the `IPGlasmaFramework`,
+### Running Simulations
+
+To generate a batch of simulations, you can create a run folder under your home directory
 
 ```
+    cd ~
+    mkdir IPGDiffractionTestRun
+    cd IPGDiffractionTestRun
     cp ../IPGlasmaFramework/parameters_dict_user_IPGlasma.py ./
 ```
 
-Then you can generate the job submission scripts using the script `generate_submission_script.py` under `IPGlasmaFramework/Cluster_supports/OSG`,
+You can set parameter values in the `parameters_dict_user_IPGlasma.py` file. Then you can generate the job submission scripts using the script `generate_submission_script.py` under `IPGlasmaFramework/Cluster_supports/OSG`,
+
+```
+    python3 ../IPGlasmaFramework/Cluster_supports/OSG/generate_submission_script.py 10 1 1 /public/[UserName]/singularity_repos/ipglasmaframework[_tag].sif parameters_dict_user_IPGlasma.py [JobName]
+```
+Here you need to replace [UserName] with your username, add [_tag] if there is any, and give a [JobName]. 
+
+The syntax of generate_submission_script.py can be printed out on screen by calling this script without any additional argument,
 
 ```
     python3 ../IPGlasmaFramework/Cluster_supports/OSG/generate_submission_script.py
@@ -121,14 +139,31 @@ Then you can generate the job submission scripts using the script `generate_subm
     Usage: generate_submission_script.py Njobs Nevents_per_job SingularityImage ParameterFile jobId [bayesFile]
 ```
 
-If you have a parameter file for Bayesian Analysis, you can pass it to the script as the last optional argument. Following the instructions, you can generate the job submission script with
-
-```
-    python3 ../IPGlasmaFramework/Cluster_supports/OSG/generate_submission_script.py 10 5 ../singularity_repos/ipglasmaframework_latest.sif parameters_dict_user_IPGlasma.py 0
-```
+If you have a parameter file for Bayesian Analysis, you can pass it to the script as the last optional argument.
 
 After running this script, two files will be generated `run_singularity.sh` and `singularity.submit`. You can then submit the job to OSG by
 
 ```
     condor_submit singularity.submit
+```
+
+While the jobs are running, you can type `condor_q` to check the progress.
+
+### Collecting Results
+
+After the jobs finish, you can use the following utility scripts to merge individual hdf5 files into one. It is recommended to perform this merge under the /public/[UserName] folder,
+
+```
+    cd /public/[UserName]
+    cp ~/IPGlasmaFramework/Cluster_supports/OSG/collect_results.sh .
+    cp ~/IPGlasmaFramework/Cluster_supports/OSG/combine_multiple_hdf5.py .
+    ./collect_results.sh ~/IPGDiffractionTestRun
+```
+
+Here `IPGDiffractionTestRun` represents your job running folder under your home directory. Because you only have 50 GB of disk space under your home directory, you can run the collecting script while the jobs are running. The script will collect the finished events. You can run the same command again later to continue to collect the events together.
+
+After all the simulation events are finished and merged to a single hdf5 file, you can transfer it from OSG to your local computer for final-stage data analysis. You can execute the following command on your *LOCAL* terminal,
+
+```
+    scp -pr [UserName]@login04.osgconnect.net:/public/[UserName]/IPGDiffractionTestRun .
 ```
