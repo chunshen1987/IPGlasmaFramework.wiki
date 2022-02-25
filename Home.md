@@ -9,7 +9,7 @@ To properly compile the code packages, you need to have the following libraries 
 * [GSL](https://www.gnu.org/software/gsl/)
 * [FFTW](https://www.fftw.org)
 * [hdf5](https://www.hdfgroup.org/solutions/hdf5/)
-* [openMPI](https://www.open-mpi.org)
+* [openMPI](https://www.open-mpi.org) (Optional)
 * [python3](https://www.python.org/downloads/)
 
 After download the code package, you can go to `codes` folder and run the following bash scripts,
